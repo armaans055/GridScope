@@ -37,14 +37,15 @@ OpenDSS tested six schedules over a year at hourly intervals and one day at one-
 
 ## Where to measure voltage
 
-Two sensors at buses **61 and 83** reduced average voltage error from 1.37% to 0.19% across 200 test conditions, measured as root mean square error. The model used 0.226% sensor error from simulated waveforms.
+Two sensors at buses **61 and 83** reduced voltage error from 1.37% to 0.19% across 200 test conditions, measured as root mean square error. The model used 0.226% sensor error from simulated waveforms.
 
 | Six-channel sensor board | Measurement tests |
 |---|---|
 | ![KiCad rendering of the analog board](figures/assembly.png) | ![Phase step response and voltage error by sensor count](figures/accuracy.png) |
 
-The board is a bench prototype for isolated low-voltage signals. The firmware compiled and passed a local network test. Hardware accuracy and timing still need physical tests. Never connect the board directly to mains or a current-output transformer.
+The board is an untested low-voltage prototype. See the [hardware limits](REPRODUCE.md#prototype-interface) before use.
 
 [KiCad project](analog.kicad_pro) · [FreeCAD enclosure](GridScope.FCStd) · [Firmware](firmware/src/) · [Sensor placement](placement123.py)
 
 The models use synthetic demand inspired by [UCI’s campus microgrid](https://www.apep.uci.edu/PDF/Microgrid_Research_UCI_Microgrid_UCIMG_090921.pdf). No campus operating data was used.
+
