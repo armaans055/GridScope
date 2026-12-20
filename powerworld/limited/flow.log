@@ -1,0 +1,333 @@
+-----------------------------------------------------------------------------------
+Starting load of auxiliary file: run.aux
+-----------------------------------------------------------------------------------
+Script: OpenCase("peak\grid.raw",PTI33);
+Opening Case peak\grid.raw
+Reading Version 33 Raw File
+Reading PTI Raw Data Format Case
+Reading bus data
+Reading load data
+Reading fixed bus shunt data
+Reading generation data
+Reading line data
+Reading transformer data
+Reading area data
+Reading DC line data
+Read voltage source converter data
+Reading transformer correction data
+Reading multi-terminal DC data
+Reading multi-section line data
+Reading zone data
+Reading area transaction data
+Reading owner data
+Reading FACTS control device data
+Reading switched shunt data
+Reading GNE device data - currently not supported
+Reading induction motor data - currently not supported
+ Area SUPPLY is set to Area Slack control, but already has a pre-defined system slack bus.
+     - Setting control to Off AGC to allow only control by the system slack bus.
+Case load completed with no errors
+Case loaded successfully.
+Script: EnterMode(EDIT);
+Script: LoadAXD("network.axd","peak",YES);
+-----------------------------------------------------------------------------------
+Starting load of auxiliary file: network.axd
+-----------------------------------------------------------------------------------
+CUSTOMCOLORS (CUSTOMCOLORSOVERWRITE):
+1 records read from file.
+PWFORMOPTIONS (LINEMVA,SOZOOMHIGH,SOZOOMHIGH:1,SOZOOMHIGH:2,SOZOOMLOW,SOZOOMCOND,SOANCHORED,:
+1 records read from file.
+1 records created
+CONTOUR (OBJECTTYPE,SOCOLOR,VARIABLENAME,FILTERNAME,DECIMALPLACES,COLORMAPNAME,:
+1 records read from file.
+1 records created
+PIECHARTGAUGESTYLE (CUSTOMEXPRESSION:0,CUSTOMEXPRESSION:1,SELECTED,CALCFIELD:0,SOSNAME,:
+3 records read from file.
+STACK (OBJECTTYPE,ENABLED,SOTRANSPARENCY,SOSCALAR):
+6 records read from file.
+STACKSLICE (OBJECTTYPE,PRIORITY,ENABLED,VARIABLENAME,SOCOLOR):
+28 records read from file.
+DISPLAYBUS (BUSNUM,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSEFILLCOLOR,SOFILLCOLOR,:
+7 records read from file.
+7 records created
+DISPLAYBUSFIELD (BUSNUM,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,:
+14 records read from file.
+14 records created
+DISPLAYLOAD (BUSNUM,LOADID,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOSIZE,SOWIDTH,:
+2 records read from file.
+2 records created
+DISPLAYLOADFIELD (BUSNUM,LOADID,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+4 records read from file.
+4 records created
+DISPLAYGEN (BUSNUM,GENID,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,SOCOLOR:1,:
+1 records read from file.
+1 records created
+DISPLAYGENFIELD (BUSNUM,GENID,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,:
+2 records read from file.
+2 records created
+DISPLAYTRANSMISSIONLINE (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOANCHORED,:
+6 records read from file.
+6 records created
+DISPLAYTRANSFORMER (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+1 records read from file.
+1 records created
+DISPLAYCIRCUITBREAKER (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOSIZE,SOWIDTH,:
+14 records read from file.
+14 records created
+DISPLAYLINEFLOWARROW (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+7 records read from file.
+7 records created
+VIEW (SOX,SOY,OBJECTTYPE,VARIABLENAME,OONAME,VIEWNAME,VIEWSAVEDISPLAYINFO,:
+1 records read from file.
+1 records created
+-----------------------------------------------------------------------------------
+Finished load of auxiliary file: network.axd
+-----------------------------------------------------------------------------------
+Script: SaveOneline("peak\grid.pwd","peak",PWB);
+Storing Oneline File in grid.pwd
+Finished Storing Oneline
+Script: EnterMode(RUN);
+Validation of peak\grid.raw started at December 19, 2026 16:38:41
+Validation of peak\grid.raw completed with  0 errors and  0 warnings at December 19, 2026 16:38:41
+Script: SetData(Load,[BusNum,LoadID,LoadSMW],[6,"1",3.8000000000000003]);
+Script: SolvePowerFlow(RECTNEWT);
+Number:   0 Max P:    3.800 at bus     6 Max Q:    1.200 at bus     6
+Number:   1 Max P:    0.042 at bus     6 Max Q:    0.337 at bus     6
+Number:   2 Max P:    0.001 at bus     6 Max Q:    0.000 at bus     6
+Finished voltage control loop iteration:   1
+Simulation: Successful Power Flow Solution
+Script: SetData(Load,[BusNum,LoadID,LoadSMW],[6,"1",3.6]);
+Script: SolvePowerFlow(RECTNEWT);
+Number:   0 Max P:    0.199 at bus     6 Max Q:    0.000 at bus     6
+Number:   1 Max P:    0.000 at bus     7 Max Q:    0.001 at bus     6
+Finished voltage control loop iteration:   1
+Simulation: Successful Power Flow Solution
+Script: SaveData("peak\buses.aux",AUX,BUS,[BusNum,BusName,BusNomVolt,BusPUVolt,BusAngle],[]);
+Script: ExportOneline("peak\one-line.jpg","peak",JPG,"",NO,YES);
+Script: SaveCase("peak\grid.pwb",PWB);
+Saving PowerWorld Binary Format Case in peak\grid.pwb
+Save Completed
+Script: LogSave("peak\flow.log",NO);
+Script: SaveData("peak\branches.aux",AUX,BRANCH,[BusNum,BusNum:1,LineCircuit,LineStatus,LineMW,LineMVR,LineMW:1,LineMVR:1],[]);
+Script: OpenCase("night\grid.raw",PTI33);
+Opening Case night\grid.raw
+Reading Version 33 Raw File
+Reading PTI Raw Data Format Case
+Reading bus data
+Reading load data
+Reading fixed bus shunt data
+Reading generation data
+Reading line data
+Reading transformer data
+Reading area data
+Reading DC line data
+Read voltage source converter data
+Reading transformer correction data
+Reading multi-terminal DC data
+Reading multi-section line data
+Reading zone data
+Reading area transaction data
+Reading owner data
+Reading FACTS control device data
+Reading switched shunt data
+Reading GNE device data - currently not supported
+Reading induction motor data - currently not supported
+ Area SUPPLY is set to Area Slack control, but already has a pre-defined system slack bus.
+     - Setting control to Off AGC to allow only control by the system slack bus.
+Case load completed with no errors
+Case loaded successfully.
+Validation of night\grid.raw started at December 19, 2026 16:38:43
+Validation of night\grid.raw ended at December 19, 2026 16:38:43
+Initializing Solution Data Structures
+Initialization Complete
+Script: EnterMode(EDIT);
+Script: LoadAXD("network.axd","night",YES);
+-----------------------------------------------------------------------------------
+Starting load of auxiliary file: network.axd
+-----------------------------------------------------------------------------------
+CUSTOMCOLORS (CUSTOMCOLORSOVERWRITE):
+1 records read from file.
+PWFORMOPTIONS (LINEMVA,SOZOOMHIGH,SOZOOMHIGH:1,SOZOOMHIGH:2,SOZOOMLOW,SOZOOMCOND,SOANCHORED,:
+1 records read from file.
+1 records created
+CONTOUR (OBJECTTYPE,SOCOLOR,VARIABLENAME,FILTERNAME,DECIMALPLACES,COLORMAPNAME,:
+1 records read from file.
+1 records created
+PIECHARTGAUGESTYLE (CUSTOMEXPRESSION:0,CUSTOMEXPRESSION:1,SELECTED,CALCFIELD:0,SOSNAME,:
+3 records read from file.
+STACK (OBJECTTYPE,ENABLED,SOTRANSPARENCY,SOSCALAR):
+6 records read from file.
+STACKSLICE (OBJECTTYPE,PRIORITY,ENABLED,VARIABLENAME,SOCOLOR):
+28 records read from file.
+DISPLAYBUS (BUSNUM,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSEFILLCOLOR,SOFILLCOLOR,:
+7 records read from file.
+7 records created
+DISPLAYBUSFIELD (BUSNUM,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,:
+14 records read from file.
+14 records created
+DISPLAYLOAD (BUSNUM,LOADID,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOSIZE,SOWIDTH,:
+2 records read from file.
+2 records created
+DISPLAYLOADFIELD (BUSNUM,LOADID,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+4 records read from file.
+4 records created
+DISPLAYGEN (BUSNUM,GENID,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,SOCOLOR:1,:
+1 records read from file.
+1 records created
+DISPLAYGENFIELD (BUSNUM,GENID,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,:
+2 records read from file.
+2 records created
+DISPLAYTRANSMISSIONLINE (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOANCHORED,:
+6 records read from file.
+6 records created
+DISPLAYTRANSFORMER (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+1 records read from file.
+1 records created
+DISPLAYCIRCUITBREAKER (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOSIZE,SOWIDTH,:
+14 records read from file.
+14 records created
+DISPLAYLINEFLOWARROW (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+7 records read from file.
+7 records created
+VIEW (SOX,SOY,OBJECTTYPE,VARIABLENAME,OONAME,VIEWNAME,VIEWSAVEDISPLAYINFO,:
+1 records read from file.
+1 records created
+-----------------------------------------------------------------------------------
+Finished load of auxiliary file: network.axd
+-----------------------------------------------------------------------------------
+Script: SaveOneline("night\grid.pwd","night",PWB);
+Storing Oneline File in grid.pwd
+Finished Storing Oneline
+Script: EnterMode(RUN);
+Validation of night\grid.raw started at December 19, 2026 16:38:43
+Validation of night\grid.raw completed with  0 errors and  0 warnings at December 19, 2026 16:38:43
+Script: SetData(Load,[BusNum,LoadID,LoadSMW],[6,"1",2.1]);
+Script: SolvePowerFlow(RECTNEWT);
+Number:   0 Max P:    2.100 at bus     6 Max Q:    0.640 at bus     6
+Number:   1 Max P:    0.019 at bus     6 Max Q:    0.096 at bus     6
+Finished voltage control loop iteration:   1
+Simulation: Successful Power Flow Solution
+Script: SetData(Load,[BusNum,LoadID,LoadSMW],[6,"1",1.9]);
+Script: SolvePowerFlow(RECTNEWT);
+Number:   0 Max P:    0.219 at bus     6 Max Q:    0.096 at bus     6
+Number:   1 Max P:    0.000 at bus     6 Max Q:    0.001 at bus     6
+Finished voltage control loop iteration:   1
+Simulation: Successful Power Flow Solution
+Script: SaveData("night\buses.aux",AUX,BUS,[BusNum,BusName,BusNomVolt,BusPUVolt,BusAngle],[]);
+Script: ExportOneline("night\one-line.jpg","night",JPG,"",NO,YES);
+Script: SaveCase("night\grid.pwb",PWB);
+Saving PowerWorld Binary Format Case in night\grid.pwb
+Save Completed
+Script: LogSave("night\flow.log",NO);
+Script: SaveData("night\branches.aux",AUX,BRANCH,[BusNum,BusNum:1,LineCircuit,LineStatus,LineMW,LineMVR,LineMW:1,LineMVR:1],[]);
+Script: OpenCase("limited\grid.raw",PTI33);
+Opening Case limited\grid.raw
+Reading Version 33 Raw File
+Reading PTI Raw Data Format Case
+Reading bus data
+Reading load data
+Reading fixed bus shunt data
+Reading generation data
+Reading line data
+Reading transformer data
+Reading area data
+Reading DC line data
+Read voltage source converter data
+Reading transformer correction data
+Reading multi-terminal DC data
+Reading multi-section line data
+Reading zone data
+Reading area transaction data
+Reading owner data
+Reading FACTS control device data
+Reading switched shunt data
+Reading GNE device data - currently not supported
+Reading induction motor data - currently not supported
+ Area SUPPLY is set to Area Slack control, but already has a pre-defined system slack bus.
+     - Setting control to Off AGC to allow only control by the system slack bus.
+Case load completed with no errors
+Case loaded successfully.
+Validation of limited\grid.raw started at December 19, 2026 16:38:45
+Validation of limited\grid.raw ended at December 19, 2026 16:38:45
+Initializing Solution Data Structures
+Initialization Complete
+Script: EnterMode(EDIT);
+Script: LoadAXD("network.axd","limited",YES);
+-----------------------------------------------------------------------------------
+Starting load of auxiliary file: network.axd
+-----------------------------------------------------------------------------------
+CUSTOMCOLORS (CUSTOMCOLORSOVERWRITE):
+1 records read from file.
+PWFORMOPTIONS (LINEMVA,SOZOOMHIGH,SOZOOMHIGH:1,SOZOOMHIGH:2,SOZOOMLOW,SOZOOMCOND,SOANCHORED,:
+1 records read from file.
+1 records created
+CONTOUR (OBJECTTYPE,SOCOLOR,VARIABLENAME,FILTERNAME,DECIMALPLACES,COLORMAPNAME,:
+1 records read from file.
+1 records created
+PIECHARTGAUGESTYLE (CUSTOMEXPRESSION:0,CUSTOMEXPRESSION:1,SELECTED,CALCFIELD:0,SOSNAME,:
+3 records read from file.
+STACK (OBJECTTYPE,ENABLED,SOTRANSPARENCY,SOSCALAR):
+6 records read from file.
+STACKSLICE (OBJECTTYPE,PRIORITY,ENABLED,VARIABLENAME,SOCOLOR):
+28 records read from file.
+DISPLAYBUS (BUSNUM,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSEFILLCOLOR,SOFILLCOLOR,:
+7 records read from file.
+7 records created
+DISPLAYBUSFIELD (BUSNUM,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,:
+14 records read from file.
+14 records created
+DISPLAYLOAD (BUSNUM,LOADID,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOSIZE,SOWIDTH,:
+2 records read from file.
+2 records created
+DISPLAYLOADFIELD (BUSNUM,LOADID,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+4 records read from file.
+4 records created
+DISPLAYGEN (BUSNUM,GENID,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,SOCOLOR:1,:
+1 records read from file.
+1 records created
+DISPLAYGENFIELD (BUSNUM,GENID,SOAUXILIARYID,VARIABLENAME,SOX,SOY,SOTHICKNESS,SOCOLOR,SOUSECOLOR:1,:
+2 records read from file.
+2 records created
+DISPLAYTRANSMISSIONLINE (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,SOANCHORED,:
+6 records read from file.
+6 records created
+DISPLAYTRANSFORMER (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+1 records read from file.
+1 records created
+DISPLAYCIRCUITBREAKER (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOSIZE,SOWIDTH,:
+14 records read from file.
+14 records created
+DISPLAYLINEFLOWARROW (BUSNUM,BUSNUM:1,LINECIRCUIT,SOAUXILIARYID,SOX,SOY,SOTHICKNESS,SOCOLOR,:
+7 records read from file.
+7 records created
+VIEW (SOX,SOY,OBJECTTYPE,VARIABLENAME,OONAME,VIEWNAME,VIEWSAVEDISPLAYINFO,:
+1 records read from file.
+1 records created
+-----------------------------------------------------------------------------------
+Finished load of auxiliary file: network.axd
+-----------------------------------------------------------------------------------
+Script: SaveOneline("limited\grid.pwd","limited",PWB);
+Storing Oneline File in grid.pwd
+Finished Storing Oneline
+Script: EnterMode(RUN);
+Validation of limited\grid.raw started at December 19, 2026 16:38:45
+Validation of limited\grid.raw completed with  0 errors and  0 warnings at December 19, 2026 16:38:45
+Script: SetData(Load,[BusNum,LoadID,LoadSMW],[6,"1",3.8000000000000003]);
+Script: SolvePowerFlow(RECTNEWT);
+Number:   0 Max P:    3.800 at bus     6 Max Q:    1.200 at bus     6
+Number:   1 Max P:    0.044 at bus     6 Max Q:    0.284 at bus     6
+Number:   2 Max P:    0.001 at bus     6 Max Q:    0.000 at bus     6
+Finished voltage control loop iteration:   1
+Simulation: Successful Power Flow Solution
+Script: SetData(Load,[BusNum,LoadID,LoadSMW],[6,"1",3.6]);
+Script: SolvePowerFlow(RECTNEWT);
+Number:   0 Max P:    0.199 at bus     6 Max Q:    0.000 at bus     6
+Number:   1 Max P:    0.000 at bus     7 Max Q:    0.001 at bus     6
+Finished voltage control loop iteration:   1
+Simulation: Successful Power Flow Solution
+Script: SaveData("limited\buses.aux",AUX,BUS,[BusNum,BusName,BusNomVolt,BusPUVolt,BusAngle],[]);
+Script: ExportOneline("limited\one-line.jpg","limited",JPG,"",NO,YES);
+Script: SaveCase("limited\grid.pwb",PWB);
+Saving PowerWorld Binary Format Case in limited\grid.pwb
+Save Completed
+Script: LogSave("limited\flow.log",NO);

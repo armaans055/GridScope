@@ -12,12 +12,12 @@ for line in s.splitlines():
         line=line.replace('"1" "Name"','"2" "Vpu"').replace(str(y+2),str(y-3.6)).replace('22 ""       0       0','19 ""       6       4')
     elif '"Tahoma"' in line and ('"MW"' in line or '"Mvar"' in line) and 'Amp/MVA' not in line:
         line=line.replace('4       0    0.00','5       2    0.00')
-    elif 'Amp/MVA' in line and '"Tahoma"' in line and '"MW"' in line:
-        a=line.split()
-        line=line.replace(a[4],str(float(a[4])-7)).replace(a[5],str(float(a[5])+6))
     out.append(line)
-Path('network.axd').write_text('\n'.join(out),encoding='cp1252')
 s='\n'.join(out)
-s=re.sub(r'(?ms)^(DisplayLineFlowArrow|GeographyDisplayOptions) \(.*?^\}', '',s)
+s=re.sub(r'(?ms)^(DisplayBranchPie|GeographyDisplayOptions) \(.*?^\}', '',s)
 s=s.replace('187.00000000 97.82214581','169 101').replace('187.00000000 92.22214581','169 98').replace('187.00000000 47.82214581','169 42').replace('187.00000000 42.22214581','169 39')
+
+s=s.replace('    2.00 "YES" "Top"', '    3.70 "YES" "Top"').replace(' "MW" "NO " ""',' "MW" "YES" ""').replace('$0000FF00    3.70','$007A6200    3.70')
+
+s=s.replace('182.37500000 108.', '176.37500000 108.').replace('182.37500000 107.', '176.37500000 107.').replace('183.37500000 58.', '176.37500000 58.').replace('183.37500000 57.', '176.37500000 57.')
 Path('network.axd').write_text(s,encoding='cp1252')

@@ -5,7 +5,7 @@ os.chdir(Path(__file__).parent)
 def rows(d,name):
     return [shlex.split(x) for x in (d/name).read_text().splitlines()[2:] if x.strip() and '}' not in x]
 results=[]
-for case,p,q in [('base',3.6,1.2),('peak',5.4,1.2),('night',2.8,.64),('north_out',5.4,1.2),('south_out',5.4,1.2)]:
+for case,p,q in [('base',3.6,1.2),('peak',5.4,1.2),('limited',4.5,1.2),('night',2.8,.64),('north_out',5.4,1.2),('south_out',5.4,1.2)]:
     d=Path(case)
     log=(d/'flow.log').read_text()
     assert 'Simulation: Successful Power Flow Solution' in log and '0 errors and  0 warnings' in log
@@ -23,3 +23,4 @@ with open('results.csv','w',newline='') as f:
     w=csv.writer(f)
     w.writerow('case load_MW load_Mvar grid_MW grid_Mvar loss_kW transformer_MVA transformer_pct max_path_MVA depot_pu min_pu residual_kVA'.split())
     for name,*vals in results:w.writerow([name]+[round(x,5) for x in vals])
+

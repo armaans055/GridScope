@@ -4,9 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parent
 os.chdir(root)
 tail=Path('../source.raw').read_text().split('0 / END OF TRANSFORMER DATA')[1]
-cases={'peak':(3.6,1.2,1.8,0),'base':(3.6,1.2,0,0),'night':(1.9,.64,.9,0),'north_out':(3.6,1.2,1.8,1),'south_out':(3.6,1.2,1.8,2)}
-coords='Num,X,Y\n1,50,120\n2,105,170\n3,105,70\n4,160,120\n5,235,120\n6,305,170\n7,305,70\n'
-Path('layout.csv').write_text(coords)
+cases={'peak':(3.6,1.2,1.8,0),'limited':(3.6,1.2,.9,0),'base':(3.6,1.2,0,0),'night':(1.9,.64,.9,0),'north_out':(3.6,1.2,1.8,1),'south_out':(3.6,1.2,1.8,2)}
 names=['GRID','NORTH','SOUTH','SUB115','BUS416','CAMPUS','DEPOT']
 lines=[(1,2,.04,.30,5),(2,4,.04,.30,5),(1,3,.05,.35,5),(3,4,.05,.35,5),(5,6,.14,.21,5),(5,7,.22,.31,2)]
 steps=['SCRIPT','{']
@@ -22,7 +20,6 @@ for key,(p,q,ev,outage) in cases.items():
         s.append(f"{a},{b},'1',{r},{x},0,{rate},{rate},{rate},0,0,0,0,{on},1,0,1,1")
     s+=['0 / END OF BRANCH DATA, BEGIN TRANSFORMER DATA',"4,5,0,'1',1,1,1,0,0,2,'MAIN',1,1,1",'.16,1.1,100','1,115,0,5,5,5,0,0,1.1,.9,1.1,.9,33,0,0,0,0','1,4.16','0 / END OF TRANSFORMER DATA'+tail]
     (d/'grid.raw').write_text('\n'.join(s))
-    (d/'layout.axd').write_text('SCRIPT\n{\nAutoInsertBuses("File","xy",YES,NO,"'+str(root/'layout.csv')+'",NO);\nAutoInsertGens(0,YES);\nAutoInsertLoads(0,YES);\n}')
     steps+=f'''OpenCase("{d}/grid.raw",PTI33);
 EnterMode(EDIT);
 LoadAXD("{root}/network.axd","{key}",YES);

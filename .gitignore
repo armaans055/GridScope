@@ -6,3 +6,8 @@ __pycache__/
 *.kicad_sch-bak
 *.kicad_pcb-bak
 *.FCStd1
+/Engineering-log.md
+/study.aux
+/powerworld/run.aux
+/powerworld/layout.csv
+/powerworld/*/layout.axd

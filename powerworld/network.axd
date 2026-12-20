@@ -250,10 +250,10 @@ DisplayLoadField (BusNum,LoadID,SOAuxiliaryID,VariableName,SOX,SOY,SOThickness,S
    NumericFieldIgnoreDynamicOpenSizing,SparkDraw,SparkStyle,SparkYmaxUse,
    SparkYminUse,SparkYmax,SparkYmin,IncrementValue,UseConstantPF)
 {
-      6 "1 " "1" "NetMW" 182.37500000 108.61072902       0 $00000000 "NO " $FFFFFFFF "NO " $FFFFFFFF "YES" "Right" "Top" 4 "NO " "Default Layer" "Tahoma" $00000000      14 ""       5       2    0.00 "" "MW" "YES" "" "NO " "NO " "NO " ""    0.00 999900.00 "      0" "" -1 "" "" "NO " "NO " "NO " "NO " "" "" "" "" ""    0.00 "NO "
-      6 "1 " "2" "NetMvar" 182.37500000 107.16643741       0 $00000000 "NO " $FFFFFFFF "NO " $FFFFFFFF "YES" "Right" "Top" 3 "NO " "Default Layer" "Tahoma" $00000000      14 ""       5       2    0.00 "" "Mvar" "YES" "" "NO " "NO " "NO " ""    0.00 999900.00 "      0" "" -1 "" "" "NO " "NO " "NO " "NO " "" "" "" "" ""    0.00 ""
-      7 "1 " "1" "NetMW" 183.37500000 58.61072902       0 $00000000 "NO " $FFFFFFFF "NO " $FFFFFFFF "YES" "Right" "Top" 2 "NO " "Default Layer" "Tahoma" $00000000      14 ""       5       2    0.00 "" "MW" "YES" "" "NO " "NO " "NO " ""    0.00 999900.00 "      0" "" -1 "" "" "NO " "NO " "NO " "NO " "" "" "" "" ""    0.00 "NO "
-      7 "1 " "2" "NetMvar" 183.37500000 57.16643741       0 $00000000 "NO " $FFFFFFFF "NO " $FFFFFFFF "YES" "Right" "Top" 1 "NO " "Default Layer" "Tahoma" $00000000      14 ""       5       2    0.00 "" "Mvar" "YES" "" "NO " "NO " "NO " ""    0.00 999900.00 "      0" "" -1 "" "" "NO " "NO " "NO " "NO " "" "" "" "" ""    0.00 ""
+      6 "1 " "1" "NetMW" 176.37500000 108.61072902       0 $00000000 "NO " $FFFFFFFF "NO " $FFFFFFFF "YES" "Right" "Top" 4 "NO " "Default Layer" "Tahoma" $00000000      14 ""       5       2    0.00 "" "MW" "YES" "" "NO " "NO " "NO " ""    0.00 999900.00 "      0" "" -1 "" "" "NO " "NO " "NO " "NO " "" "" "" "" ""    0.00 "NO "
+      6 "1 " "2" "NetMvar" 176.37500000 107.16643741       0 $00000000 "NO " $FFFFFFFF "NO " $FFFFFFFF "YES" "Right" "Top" 3 "NO " "Default Layer" "Tahoma" $00000000      14 ""       5       2    0.00 "" "Mvar" "YES" "" "NO " "NO " "NO " ""    0.00 999900.00 "      0" "" -1 "" "" "NO " "NO " "NO " "NO " "" "" "" "" ""    0.00 ""
+      7 "1 " "1" "NetMW" 176.37500000 58.61072902       0 $00000000 "NO " $FFFFFFFF "NO " $FFFFFFFF "YES" "Right" "Top" 2 "NO " "Default Layer" "Tahoma" $00000000      14 ""       5       2    0.00 "" "MW" "YES" "" "NO " "NO " "NO " ""    0.00 999900.00 "      0" "" -1 "" "" "NO " "NO " "NO " "NO " "" "" "" "" ""    0.00 "NO "
+      7 "1 " "2" "NetMvar" 176.37500000 57.16643741       0 $00000000 "NO " $FFFFFFFF "NO " $FFFFFFFF "YES" "Right" "Top" 1 "NO " "Default Layer" "Tahoma" $00000000      14 ""       5       2    0.00 "" "Mvar" "YES" "" "NO " "NO " "NO " ""    0.00 999900.00 "      0" "" -1 "" "" "NO " "NO " "NO " "NO " "" "" "" "" ""    0.00 ""
 }
 
 DisplayGen (BusNum,GenID,SOAuxiliaryID,SOX,SOY,SOThickness,SOColor,SOUseColor:1,SOColor:1,
@@ -333,21 +333,7 @@ DisplayTransformer (BusNum,BusNum:1,LineCircuit,SOAuxiliaryID,SOX,SOY,SOThicknes
    </SUBDATA>
 }
 
-DisplayBranchPie (BusNum,BusNum:1,LineCircuit,SOAuxiliaryID,SOX,SOY,SOUseColor:1,SOColor:1,SOSize,
-   SOAnchored,SOLevel,SOSameLevelDisplayPriority,SOImmobile,SLName,
-   NumericFieldDigits,NumericFieldDigitsROD,SOPrefix,SOSuffixExtraText,
-   SOFieldArrow,SONoPan,SONoZoom,SOZoomLow:1,SOZoomHigh:1,SOBelongsToGroup,
-   ShapeFileRecordNumber,ShapeFileName,SOPrefix,NumericFieldIgnoreDynamicSizing,
-   NumericFieldAlwaysShowValue,NumericFieldIgnoreDynamicOpenSizing,SOStyle)
-{
-      1       2 "1" "1" 46.37500000 82.50000000 "NO " $FFFFFFFF    8.00 "YES" "Top" 43 "NO " "Default Layer"       6       2 "" "" "NO " "NO " "NO "    0.00 999900.00 "" -1 "" "" "NO " "NO " "NO " "Default"
-      1       3 "1" "1" 47.12500000 57.50000000 "NO " $FFFFFFFF    8.00 "YES" "Top" 39 "NO " "Default Layer"       6       2 "" "" "NO " "NO " "NO "    0.00 999900.00 "" -1 "" "" "NO " "NO " "NO " "Default"
-      2       4 "1" "1" 79.12500000 82.50000000 "NO " $FFFFFFFF    8.00 "YES" "Top" 35 "NO " "Default Layer"       6       2 "" "" "NO " "NO " "NO "    0.00 999900.00 "" -1 "" "" "NO " "NO " "NO " "Default"
-      3       4 "1" "1" 79.12500000 57.50000000 "NO " $FFFFFFFF    8.00 "YES" "Top" 31 "NO " "Default Layer"       6       2 "" "" "NO " "NO " "NO "    0.00 999900.00 "" -1 "" "" "NO " "NO " "NO " "Default"
-      4       5 "1" "1" 121.81251142 71.05238651 "NO " $FFFFFFFF    3.00 "YES" "Top" 27 "NO " "Default Layer"       6       2 "" "" "NO " "NO " "NO "    0.00 999900.00 "" -1 "" "" "NO " "NO " "NO " "Default"
-      5       6 "1" "1" 166.75000000 82.50000000 "NO " $FFFFFFFF    3.00 "YES" "Top" 23 "NO " "Default Layer"       6       2 "" "" "NO " "NO " "NO "    0.00 999900.00 "" -1 "" "" "NO " "NO " "NO " "Default"
-      5       7 "1" "1" 166.25000000 57.50000000 "NO " $FFFFFFFF    3.00 "YES" "Top" 19 "NO " "Default Layer"       6       2 "" "" "NO " "NO " "NO "    0.00 999900.00 "" -1 "" "" "NO " "NO " "NO " "Default"
-}
+
 
 DisplayCircuitBreaker (BusNum,BusNum:1,LineCircuit,SOAuxiliaryID,SOX,SOY,SOThickness,SOSize,SOWidth,
    SOAnchored,SOOrientation,SOLevel,SOSameLevelDisplayPriority,SOImmobile,SLName,
@@ -369,7 +355,25 @@ DisplayCircuitBreaker (BusNum,BusNum:1,LineCircuit,SOAuxiliaryID,SOX,SOY,SOThick
       5       7 "1" "2" 184.25000000 45.40000001       1    0.60    0.60 "YES" "Down" "Top" 17 "NO " "Default Layer" "UseCBLayout" "      0" "" -1 ""
 }
 
-
+DisplayLineFlowArrow (BusNum,BusNum:1,LineCircuit,SOAuxiliaryID,SOX,SOY,SOThickness,SOColor,
+   SOUseColor:1,SOColor:1,SOUseFillColor,SOFillColor,SOSize,SOAnchored,SOLevel,
+   SOSameLevelDisplayPriority,SOImmobile,SLName,FontName,FontColor,FontStyles,
+   NumericFieldDigits,NumericFieldDigitsROD,RotationAngle,NumericFieldSuffix,
+   SOIncludeSuffix,SOSuffixExtraText,SOFieldArrow,SONoPan,SONoZoom,SOZoomLow:1,
+   SOZoomHigh:1,SOStyle,SOBelongsToGroup,ShapeFileRecordNumber,ShapeFileName,
+   NumericFieldIgnoreDynamicSizing,NumericFieldAlwaysShowValue,
+   NumericFieldIgnoreDynamicOpenSizing,SOStyle,SOAutoDetermineAngle,
+   SOShowTextAbove,SOShowFlowType,SOShowFlowType:1,SOShowFlowType:2,
+   SOShowFlowType:3)
+{
+      1       2 "1" "1" 44.73653616 81.35307531       0 $00000000 "NO " $FFFFFFFF "YES" $007A6200    3.70 "YES" "Top" 16 "NO " "Default Layer" "Tahoma" $00000000 ""       5       2    0.00 "MW" "YES" "" "NO " "NO " "NO "    0.00 999900.00 "Amp/MVA" "" -1 "" "NO " "NO " "NO " "Amp/MVA" "YES" "YES" "YES" "NO " "NO " "NO "
+      1       3 "1" "1" 45.56333915 58.64692469       0 $00000000 "NO " $FFFFFFFF "YES" $007A6200    3.70 "YES" "Top" 15 "NO " "Default Layer" "Tahoma" $00000000 ""       5       2    0.00 "MW" "YES" "" "NO " "NO " "NO "    0.00 999900.00 "Amp/MVA" "" -1 "" "NO " "NO " "NO " "Amp/MVA" "YES" "YES" "YES" "NO " "NO " "NO "
+      2       4 "1" "1" 77.51303054 83.68387266       0 $00000000 "NO " $FFFFFFFF "YES" $007A6200    3.70 "YES" "Top" 14 "NO " "Default Layer" "Tahoma" $00000000 ""       5       2    0.00 "MW" "YES" "" "NO " "NO " "NO "    0.00 999900.00 "Amp/MVA" "" -1 "" "NO " "NO " "NO " "Amp/MVA" "YES" "YES" "YES" "NO " "NO " "NO "
+      3       4 "1" "1" 77.51303054 56.31612734       0 $00000000 "NO " $FFFFFFFF "YES" $007A6200    3.70 "YES" "Top" 13 "NO " "Default Layer" "Tahoma" $00000000 ""       5       2    0.00 "MW" "YES" "" "NO " "NO " "NO "    0.00 999900.00 "Amp/MVA" "" -1 "" "NO " "NO " "NO " "Amp/MVA" "YES" "YES" "YES" "NO " "NO " "NO "
+      4       5 "1" "1" 119.81260255 71.07147871       0 $00000000 "NO " $FFFFFFFF "YES" $007A6200    3.70 "YES" "Top" 12 "NO " "Default Layer" "Tahoma" $00000000 ""       5       2    0.00 "MW" "YES" "" "NO " "NO " "NO "    0.00 999900.00 "Amp/MVA" "" -1 "" "NO " "NO " "NO " "Amp/MVA" "YES" "YES" "YES" "NO " "NO " "NO "
+      5       6 "1" "1" 165.08736251 81.38840808       0 $00000000 "NO " $FFFFFFFF "YES" $007A6200    3.70 "YES" "Top" 11 "NO " "Default Layer" "Tahoma" $00000000 ""       5       2    0.00 "MW" "YES" "" "NO " "NO " "NO "    0.00 999900.00 "Amp/MVA" "" -1 "" "NO " "NO " "NO " "Amp/MVA" "YES" "YES" "YES" "NO " "NO " "NO "
+      5       7 "1" "1" 164.57311277 58.58997670       0 $00000000 "NO " $FFFFFFFF "YES" $007A6200    3.70 "YES" "Top" 10 "NO " "Default Layer" "Tahoma" $00000000 ""       5       2    0.00 "MW" "YES" "" "NO " "NO " "NO "    0.00 999900.00 "Amp/MVA" "" -1 "" "NO " "NO " "NO " "Amp/MVA" "YES" "YES" "YES" "NO " "NO " "NO "
+}
 
 View (SOX,SOY,ObjectType,VariableName,OOName,ViewName,ViewSaveDisplayInfo,
    ViewSaveContourInfo,ViewSaveDisplayOptionsLink,ViewSaveHiddenLayers,
