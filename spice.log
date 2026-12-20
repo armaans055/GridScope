@@ -1,0 +1,30 @@
+Error opening code model "/ucrt64/lib/ngspice/spice2poly.cm": No such file or directory!
+Error: Library /ucrt64/lib/ngspice/spice2poly.cm couldn't be loaded!
+Error opening code model "/ucrt64/lib/ngspice/analog.cm": No such file or directory!
+Error: Library /ucrt64/lib/ngspice/analog.cm couldn't be loaded!
+Error opening code model "/ucrt64/lib/ngspice/digital.cm": No such file or directory!
+Error: Library /ucrt64/lib/ngspice/digital.cm couldn't be loaded!
+Error opening code model "/ucrt64/lib/ngspice/xtradev.cm": No such file or directory!
+Error: Library /ucrt64/lib/ngspice/xtradev.cm couldn't be loaded!
+Error opening code model "/ucrt64/lib/ngspice/xtraevt.cm": No such file or directory!
+Error: Library /ucrt64/lib/ngspice/xtraevt.cm couldn't be loaded!
+Error opening code model "/ucrt64/lib/ngspice/table.cm": No such file or directory!
+Error: Library /ucrt64/lib/ngspice/table.cm couldn't be loaded!
+Error opening code model "/ucrt64/lib/ngspice/tlines.cm": No such file or directory!
+Error: Library /ucrt64/lib/ngspice/tlines.cm couldn't be loaded!
+
+Note: No compatibility mode selected!
+
+Warning: code models like /ucrt64/lib/ngspice/tlines.cm have not been loaded successfully.
+    Any of the following steps may fail, if code models are involved!.
+
+
+Circuit: buffered rc cascade, ideal voltage followers
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: vin: has no value, DC 0 assumed
+
+No. of Data Rows : 2501
+ngspice-47 done

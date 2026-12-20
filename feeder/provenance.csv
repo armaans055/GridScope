@@ -1,0 +1,6 @@
+"name","sha","download_url"
+"BusCoords.dat","1bced02d1de85454674d6b0a4a263ffd7bbbee5a","https://raw.githubusercontent.com/tshort/OpenDSS/master/Distrib/IEEETestCases/123Bus/BusCoords.dat"
+"IEEE123Loads.DSS","452974187c8dcc05e387e1d83cf798db373ed1d7","https://raw.githubusercontent.com/tshort/OpenDSS/master/Distrib/IEEETestCases/123Bus/IEEE123Loads.DSS"
+"IEEE123Master.dss","2f4775e5f564cbc9ad348b4d7b00a5b9ae247c7a","https://raw.githubusercontent.com/tshort/OpenDSS/master/Distrib/IEEETestCases/123Bus/IEEE123Master.dss"
+"IEEE123Regulators.DSS","f695011c017946feadcd0f5280f833d8d9680ac4","https://raw.githubusercontent.com/tshort/OpenDSS/master/Distrib/IEEETestCases/123Bus/IEEE123Regulators.DSS"
+"IEEELineCodes.DSS","7ff5b2ebdf6fc6384fc93554d9f677ea13a17e7a","https://raw.githubusercontent.com/tshort/OpenDSS/master/Distrib/IEEETestCases/123Bus/IEEELineCodes.DSS"

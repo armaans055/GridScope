@@ -1,0 +1,90 @@
+Ref,Value,Footprint,Nets in pin order
+H1,M3,MountingHole_3.2mm_M3
+H2,M3,MountingHole_3.2mm_M3
+H3,M3,MountingHole_3.2mm_M3
+H4,M3,MountingHole_3.2mm_M3
+J13,POWER,PinHeader_1x03_P2.54mm_Vertical,V+,G,V-
+J1,VA,PinHeader_1x02_P2.54mm_Vertical,VA_IN,G
+J7,VA ADC,PinHeader_1x02_P2.54mm_Vertical,VA_OUT,G
+R11,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VA_IN,VA_1
+R12,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VA_1,G
+D11,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,V+,VA_1
+D12,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,VA_1,V-
+C11,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VA_1,G
+U1,OPA2134PA,DIP-8_W7.62mm,VA_A,VA_A,VA_1,V-,VA_2,VA_B,VA_B,V+
+C14,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V-,G
+C15,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V+,G
+R13,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VA_A,VA_2
+C12,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VA_2,G
+R14,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VA_B,VA_OUT
+C13,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VA_OUT,G
+J2,VB,PinHeader_1x02_P2.54mm_Vertical,VB_IN,G
+J8,VB ADC,PinHeader_1x02_P2.54mm_Vertical,VB_OUT,G
+R21,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VB_IN,VB_1
+R22,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VB_1,G
+D21,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,V+,VB_1
+D22,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,VB_1,V-
+C21,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VB_1,G
+U2,OPA2134PA,DIP-8_W7.62mm,VB_A,VB_A,VB_1,V-,VB_2,VB_B,VB_B,V+
+C24,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V-,G
+C25,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V+,G
+R23,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VB_A,VB_2
+C22,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VB_2,G
+R24,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VB_B,VB_OUT
+C23,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VB_OUT,G
+J3,VC,PinHeader_1x02_P2.54mm_Vertical,VC_IN,G
+J9,VC ADC,PinHeader_1x02_P2.54mm_Vertical,VC_OUT,G
+R31,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VC_IN,VC_1
+R32,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VC_1,G
+D31,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,V+,VC_1
+D32,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,VC_1,V-
+C31,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VC_1,G
+U3,OPA2134PA,DIP-8_W7.62mm,VC_A,VC_A,VC_1,V-,VC_2,VC_B,VC_B,V+
+C34,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V-,G
+C35,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V+,G
+R33,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VC_A,VC_2
+C32,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VC_2,G
+R34,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,VC_B,VC_OUT
+C33,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,VC_OUT,G
+J4,IA,PinHeader_1x02_P2.54mm_Vertical,IA_IN,G
+J10,IA ADC,PinHeader_1x02_P2.54mm_Vertical,IA_OUT,G
+R41,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IA_IN,IA_1
+R42,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IA_1,G
+D41,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,V+,IA_1
+D42,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,IA_1,V-
+C41,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IA_1,G
+U4,OPA2134PA,DIP-8_W7.62mm,IA_A,IA_A,IA_1,V-,IA_2,IA_B,IA_B,V+
+C44,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V-,G
+C45,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V+,G
+R43,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IA_A,IA_2
+C42,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IA_2,G
+R44,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IA_B,IA_OUT
+C43,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IA_OUT,G
+J5,IB,PinHeader_1x02_P2.54mm_Vertical,IB_IN,G
+J11,IB ADC,PinHeader_1x02_P2.54mm_Vertical,IB_OUT,G
+R51,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IB_IN,IB_1
+R52,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IB_1,G
+D51,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,V+,IB_1
+D52,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,IB_1,V-
+C51,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IB_1,G
+U5,OPA2134PA,DIP-8_W7.62mm,IB_A,IB_A,IB_1,V-,IB_2,IB_B,IB_B,V+
+C54,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V-,G
+C55,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V+,G
+R53,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IB_A,IB_2
+C52,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IB_2,G
+R54,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IB_B,IB_OUT
+C53,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IB_OUT,G
+J6,IC,PinHeader_1x02_P2.54mm_Vertical,IC_IN,G
+J12,IC ADC,PinHeader_1x02_P2.54mm_Vertical,IC_OUT,G
+R61,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IC_IN,IC_1
+R62,2k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IC_1,G
+D61,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,V+,IC_1
+D62,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,IC_1,V-
+C61,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IC_1,G
+U6,OPA2134PA,DIP-8_W7.62mm,IC_A,IC_A,IC_1,V-,IC_2,IC_B,IC_B,V+
+C64,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V-,G
+C65,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,V+,G
+R63,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IC_A,IC_2
+C62,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IC_2,G
+R64,1k 0.1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,IC_B,IC_OUT
+C63,100n,C_Disc_D5.0mm_W2.5mm_P2.50mm,IC_OUT,G

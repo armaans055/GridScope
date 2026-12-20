@@ -1,0 +1,18 @@
+Buffered RC cascade, ideal voltage followers
+Vin in 0 ac 1
+R1 in a 1000
+C1 a 0 100n
+E1 b 0 a 0 1
+R2 b c 1000
+C2 c 0 100n
+E2 d 0 c 0 1
+R3 d out 1000
+C3 out 0 100n
+.control
+ac dec 500 1 100k
+set wr_singlescale
+set wr_vecnames
+wrdata response.txt vdb(out) vp(out)
+quit
+.endc
+.end

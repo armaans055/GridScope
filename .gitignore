@@ -1,0 +1,8 @@
+__pycache__/
+.pio/
+.venv/
+*.kicad_prl
+*.zip
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.FCStd1
