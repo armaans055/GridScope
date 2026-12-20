@@ -33,9 +33,6 @@ Each bus takes 300 kWh at the meter. The model places the depot at bus 67 with 6
 | 400 kW from 21–06 | 3.847 | 0 | 65 |
 | **900 kW from 00–04** | **3.847** | **0** | **48** |
 
-**Decision.** Allocate 75 kW per vehicle for four hours if the fleet is available. All 48 remaining voltage flags occurred at the same timestamps as the baseline. Starting earlier at lower power introduced extra voltage flags. The tested Volt-VAR controller absorbed reactive power and increased apparent demand during the evening peak.
-
-**Siting.** At full base load, bus 67 accepted 1,050 kW. The next 50 kW increment pushed source demand to 5,006 kVA. Each site was tested independently against 0.95–1.05 pu and a 5 MVA source screen based on the regulating bank. Line ampacity, protection and actual vehicle dwell times still require review.
 
 <details>
 <summary>Explore the 125-site hosting map and daily traces</summary>
@@ -48,7 +45,7 @@ Each bus takes 300 kWh at the meter. The model places the depot at bus 67 with 6
 
 ## Two-bus transmission sensitivity · PV, QV and N−1
 
-**Neither path can carry the full modeled peak alone.** In a separate 115 kV equivalent, both paths are rated 5 MVA. At 5.4 MW and 1.2 Mvar, losing either path puts the survivor above 111% loading even though depot voltage stays above 1.00 pu. An operator watching voltage alone would miss the overload.
+
 
 ![Single-line comparison of intact service and each path outage, calculated from PowerWorld bus phasors](figures/outages.png)
 
@@ -75,7 +72,7 @@ The Python estimator fits a sinusoid over a centered 100 ms window and corrects 
 | **2** | **61, 83** | **0.191%** |
 | 3 | 61, 83, 151 | 0.161% |
 
-A separate six-bus balanced experiment checked OpenDSS against pandapower to **1.33 × 10⁻⁷ pu**. Exhaustive search across 32 subsets per accuracy and 480 nonlinear weighted least-squares trials showed that two 0.226% sensors achieved 0.150% RMSE, compared with 0.228% for five 1% sensors. The full feeder uses greedy search and carries no global optimality guarantee.
+
 
 [Signal tests](phasor.py) · [IEEE 123 placement](placement123.py) · [Balanced WLS](visibility.py) · [WLS plots](visibility.png) · [Solver agreement](agreement.csv)
 
@@ -85,9 +82,7 @@ A separate six-bus balanced experiment checked OpenDSS against pandapower to **1
 |:--:|:--|
 | ![Top view of three voltage and three current channels](board.png) | **Analog** · Three buffered RC poles per channel. ngspice predicted −41.56 dB at the 7.68 kHz Nyquist frequency.<br><br>**Acquisition** · External AD7606, GNSS PPS and Teensy 4.1. Target 15,360 samples/s and 60 reports/s.<br><br>**Transport** · C++ firmware compiled. Python verified one CFG-2 and five DATA frames over UDP loopback, including CRC.<br><br>**CAD** · Zero reported ERC, DRC, connectivity or schematic parity issues. FreeCAD checks tray, lid and PCB envelope for overlap. |
 
-**Timing budget.** In 20,000 passive-component tolerance draws, 95th-percentile TVE rose from 0.145% at 2 µs offset to 0.255% at 5 µs. That sets a 2 µs conversion-timing target for the bench test.
 
-**Bench only.** The board accepts isolated low-voltage signals. Never connect mains or current-output CTs directly. The $200 planning allowance excludes transducers, labor and certification. Physical accuracy, timing, safety and third-party C37.118 interoperability remain unverified.
 
 [KiCad project](analog.kicad_pro) · [Schematic](analog.kicad_sch) · [PCB](analog.kicad_pcb) · [FreeCAD](GridScope.FCStd) · [STEP](GridScope.step) · [Firmware](firmware/src) · [ngspice](filter.cir) · [Tolerance results](tolerance.csv)
 
