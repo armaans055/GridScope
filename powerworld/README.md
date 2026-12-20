@@ -1,35 +1,32 @@
-# PowerWorld load flow
+# Twelve chargers in PowerWorld
 
-From this folder, run `./Compare.ps1` in PowerShell on Windows with PowerWorld Simulator 24 installed. It opens two windows, solves both cases and checks each line flow against the saved results. To open a case manually, open its grid.pwb and matching grid.pwd together, then select Run Mode and Solve Power Flow.
+Run `./Compare.ps1` from this folder in PowerShell on a Windows PC with PowerWorld Simulator 24. It opens four solved views and compares the line and charger readings with the saved results. To open one view manually, select its grid.pwb case and matching grid.pwd diagram.
 
-## All 12 buses charging at 150 kW each
+| Charging schedule | Case | Diagram | Individual readings |
+|---|---|---|---|
+| 18–20 · All 12 at 150 kW | [Case](fleet/peak/grid.pwb) | [Diagram](fleet/peak/grid.pwd) | [MW](fleet/peak/chargers.aux) |
+| 00–04 · All 12 at 75 kW | [Case](fleet/night/grid.pwb) | [Diagram](fleet/night/grid.pwd) | [MW](fleet/night/chargers.aux) |
+| 00–02 · Buses 01–06 at 150 kW | [Case](fleet/group_a/grid.pwb) | [Diagram](fleet/group_a/grid.pwd) | [MW](fleet/group_a/chargers.aux) |
+| 02–04 · Buses 07–12 at 150 kW | [Case](fleet/group_b/grid.pwb) | [Diagram](fleet/group_b/grid.pwd) | [MW](fleet/group_b/chargers.aux) |
 
-![Full power at 18:00](peak/one-line.jpg)
+## How to read the diagram
 
-[Case](peak/grid.pwb) · [Diagram](peak/grid.pwd) · [Line flows](peak/branches.aux) · [Voltages](peak/buses.aux)
+The depot line has 12 separate load arrows. Each number is a charger ID paired with the same bus number. Select a load on electrical bus 7 to inspect or change its power. A reading of 0.150 MW means 150 kW. Gray indicates a waiting or finished charger in the saved view. The colors are fixed for each snapshot. Read the MW fields after editing a case.
 
-## All 12 buses charging at 75 kW each after midnight
+### Midnight to 02:00
 
-![Managed overnight charging](night/one-line.jpg)
+![The first six chargers are active](fleet/group_a/one-line.jpg)
 
-[Case](night/grid.pwb) · [Diagram](night/grid.pwd) · [Line flows](night/branches.aux) · [Voltages](night/buses.aux)
+### 02:00 to 04:00
 
-The depot is one combined load at bus 7. Its arrow includes losses on the line, so it reads 1.81 MW for a 1.80 MW load. Two 115 kV paths feed the transformer between buses 4 and 5. The campus and depot operate at 4.16 kV. A voltage of 1.00 pu means rated voltage.
+![The last six chargers are active](fleet/group_b/one-line.jpg)
 
-## What changes when only charger power changes?
+Both groups draw 900 kW in total. The line feeding the depot carries about 0.902 MW because some power is lost in the line.
 
-At the same 3.6 MW campus demand, reducing charging from 1.8 to 0.9 MW cut transformer loading from 114.1% to 95.8%. This leaves little room for additional demand.
+## Model limits and checks
 
-[Evening at half power](limited/one-line.jpg) · [Evening without buses](base/one-line.jpg)
+The 12 loads share one 4.16 kV connection. They represent charger input power. The model omits individual cable losses, charger conversion losses and battery state of charge. The four views are separate AC solutions. The [schedule chart](fleet/schedule.png) applies those readings to the planned time windows. Both overnight rotations assume the same 1.9 MW campus load.
 
-## What if a supply line opens?
+[All eight cases](fleet/fleet.csv) include a [fixed-demand comparison](fleet/limited/), [no charging](fleet/base/) and [north](fleet/north_out/) and [south](fleet/south_out/) outages. The original combined-load cases remain in this parent folder for comparison.
 
-At full evening demand, opening the [north line](north_out/one-line.jpg) pushed the other path to 5.808 MVA. Opening the [south line](south_out/one-line.jpg) pushed the other path to 5.790 MVA. Each path is rated 5 MVA. Voltage stayed above 0.97 pu in both cases, so a low-voltage alarm alone would miss the overload.
-
-[Six results](results.csv) · [Power balance check](check.py) · [Separate two-bus voltage study](../transmission.png)
-
-## Rebuild the cases
-
-Use a fresh working copy with the parent source.raw file. Run `python prepare_layout.py`, then `python run.py`. Open the generated run.aux in Simulator 24. It imports the networks, solves once with 0.2 MW of extra campus load, restores the specified load and solves again. Run `python check.py` after the exports finish. The largest difference between grid supply and demand plus losses was under 1 kVA.
-
-The inputs are synthetic. The diagrams are PowerWorld exports. The logs use shortened local paths.
+To rebuild, use a scratch copy of fleet with only the Python scripts, source.raw and network.axd. Run `python run.py` there, open the generated run.aux in Simulator 24 and wait for the eight exports. Run `python schedule.py` to check IDs, power balance, energy and peak demand, and regenerate the chart.

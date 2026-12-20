@@ -4,36 +4,44 @@ A 5 MVA transformer serves a campus and a bus depot. Can it handle 12 chargers a
 
 **At 150 kW per bus, the evening load exceeded the transformer rating.** Cutting each charger to 75 kW brought the load below the rating. Starting at midnight left more room for other loads.
 
+## Three ways to charge the fleet
+
+![Charging power by bus and hour](powerworld/fleet/schedule.png)
+
+Each bus receives **300 kWh**. Sharing power and rotating groups both cut the depot peak from **1,800 to 900 kW**.
+
 ## PowerWorld load flow
 
-| All 12 buses at full power | Managed overnight charging |
-|---|---|
-| ![Evening power flow from grid to campus and depot](powerworld/peak/one-line.jpg) | ![Overnight power flow from grid to campus and depot](powerworld/night/one-line.jpg) |
-| 1,800 kW for 2 hours | 900 kW for 4 hours |
-| **114.1%** transformer loading | **58.3%** transformer loading |
+![Twelve separate charger loads connected to the depot in PowerWorld](powerworld/fleet/peak/one-line.jpg)
 
-Both schedules deliver 300 kWh per bus at the meter. The arrows show real power in MW. The transformer rating also accounts for reactive power, so its loading uses MVA.
+Each arrow along the bottom is a separate charger. In the rotation below, the teal readings show which six buses are charging. Gray readings show zero power.
+
+| Midnight to 02:00 · buses 01–06 | 02:00 to 04:00 · buses 07–12 |
+|---|---|
+| ![First group charging](powerworld/fleet/group_a/one-line.jpg) | ![Second group charging](powerworld/fleet/group_b/one-line.jpg) |
+
+[Open the four PowerWorld views](powerworld/README.md) · [Individual charger readings](powerworld/fleet/fleet.csv) · [All 12 at 75 kW](powerworld/fleet/night/one-line.jpg)
 
 | PowerWorld case | Campus MW | Charging MW | Transformer MVA | Loading | Losses |
 |---|---:|---:|---:|---:|---:|
-| [Evening without charging](powerworld/base/) | 3.6 | 0 | 3.902 | 78.0% | 51.0 kW |
-| [All chargers at full power](powerworld/peak/) | 3.6 | 1.8 | 5.705 | 114.1% | 93.3 kW |
-| [Half power, same evening demand](powerworld/limited/) | 3.6 | 0.9 | 4.792 | 95.8% | 68.4 kW |
-| [Half power after midnight](powerworld/night/) | 1.9 | 0.9 | 2.916 | 58.3% | 24.2 kW |
+| [Evening without charging](powerworld/fleet/base/) | 3.6 | 0 | 3.902 | 78.0% | 51.0 kW |
+| [All chargers at full power](powerworld/fleet/peak/) | 3.6 | 1.8 | 5.705 | 114.1% | 93.3 kW |
+| [Half power, same evening demand](powerworld/fleet/limited/) | 3.6 | 0.9 | 4.792 | 95.8% | 68.4 kW |
+| [Half power after midnight](powerworld/fleet/night/) | 1.9 | 0.9 | 2.916 | 58.3% | 24.2 kW |
 
 The third row isolates the effect of charger power. The overnight result also benefits from lower campus demand.
 
-[Open both cases in PowerWorld](powerworld/README.md) · [Download results](powerworld/results.csv) · [Run the checks](REPRODUCE.md)
+[Run the checks](REPRODUCE.md) · [Offline dashboard](study/index.html)
 
 ## A year of charging
 
 On the IEEE 123-node feeder, the midnight schedule cut peak demand from **5.78 to 3.85 MVA**. Hours above 5 MVA fell from **640 to zero**. The same 48 hours exceeded the voltage limit with or without overnight charging.
 
-![One-minute OpenDSS results for a high-demand day](figures/charging.png)
+![One-minute OpenDSS results for a high-demand day](study/figures/charging.png)
 
 OpenDSS tested six schedules over a year at hourly intervals and one day at one-minute intervals. This larger feeder model is separate from the seven-bus PowerWorld circuit.
 
-[Annual results](summary.csv) · [Charging capacity by location](hosting.png) · [OpenDSS code](grid.py)
+[Annual results](study/summary.csv) · [Charging capacity by location](study/hosting.png) · [OpenDSS code](study/grid.py)
 
 ## Where to measure voltage
 
@@ -41,11 +49,11 @@ Two sensors at buses **61 and 83** reduced voltage error from 1.37% to 0.19% acr
 
 | Six-channel sensor board | Measurement tests |
 |---|---|
-| ![KiCad rendering of the analog board](figures/assembly.png) | ![Phase step response and voltage error by sensor count](figures/accuracy.png) |
+| ![KiCad rendering of the analog board](study/figures/assembly.png) | ![Phase step response and voltage error by sensor count](study/figures/accuracy.png) |
 
 The board is an untested low-voltage prototype. See the [hardware limits](REPRODUCE.md#prototype-interface) before use.
 
-[KiCad project](analog.kicad_pro) · [FreeCAD enclosure](GridScope.FCStd) · [Firmware](firmware/src/) · [Sensor placement](placement123.py)
+[KiCad project](hardware/analog.kicad_pro) · [FreeCAD enclosure](hardware/GridScope.FCStd) · [Firmware](firmware/src/) · [Sensor placement](study/placement123.py)
 
 The models use synthetic demand inspired by [UCI’s campus microgrid](https://www.apep.uci.edu/PDF/Microgrid_Research_UCI_Microgrid_UCIMG_090921.pdf). No campus operating data was used.
 

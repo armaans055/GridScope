@@ -1,10 +1,10 @@
 # Run the study
 
-[PowerWorld cases](powerworld/README.md) · [Regression results](checks.txt)
+[PowerWorld cases](powerworld/README.md) · [Regression results](study/checks.txt)
 
 ## Windows
 
-Run these commands from the repository root. Use a separate copy for new simulations.
+For the individual charger cases, see [PowerWorld](powerworld/README.md). Run these commands from the study folder. Use a separate copy for new simulations.
 
 ~~~powershell
 py -3.10 -m venv .venv
@@ -17,6 +17,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py placement123.py
 & $py transmission.py verify
 & $py verify.py
+& $py ../powerworld/fleet/schedule.py
 & $py dashboard.py
 ~~~
 
@@ -26,8 +27,8 @@ Package versions are in requirements.txt. The WLS library may print pandas Setti
 * placement123.py uses independent lognormal load perturbations (log σ 0.15), common scaling 0.5–1 and net depot −450 to 1,800 kW. Sensor noise is isotropic Gaussian on normalized real and imaginary voltage, with RMS equal to the largest steady simulated TVE. The conditional mean uses empirical cross covariance and linear solves. Sites are added greedily. visibility.py separately enumerates every subset on a balanced radial case, scores the local AC Jacobian information matrix and validates the winners in nonlinear pandapower WLS. Seeded trials are conditional on the chosen operating distribution. No proof of global optimality on IEEE 123.
 * ngspice 47 ran filter.cir with buffered ideal sources. Run `ngspice -b -o spice.log filter.cir` from this folder. response.txt is bundled. The input Thevenin resistance is 1 kΩ and the 2:1 divider gain is normalized away. phasor.py corrects the complex transfer, estimates the frequency independently and reports the signal at the window center. Its normalized peak convention cancels in TVE. verify.py additionally produces tolerance.csv. C37.118.1 steady screening does not cover the full frequency, ROCOF, dynamic, reporting latency, environmental or timing test program.
 * PowerWorld Simulator Education-Evalution 24 is installed in Program Files under PowerWorld. Open depot.pwb for the intact case. Generate study.aux locally. Run **python transmission.py prepare** after moving, then open study.aux in Simulator in a fresh working copy without old pw/*.aux or powerworld.log. Wait for 480 successful solves in powerworld.log. Then run **python transmission.py verify**. Each point is independently checked using the high-voltage root of u² − (E² − 2 Re(S Z*))u + |S Z|² = 0, u = |V|², S in per unit. PV and inverse QV sweeps use scripted rectangular Newton solves. The circuit is a stylized 115 kV equivalent on a 100 MVA base. Two path openings cover the two line contingencies. The base load is independent of OpenDSS. No continuation past the nose, full utility model, PVQV add-on output or utility reliability conclusion.
-* Run board.py with KiCad 10 bundled python.exe, then schematic.py with Python 3.10. Open analog.kicad_pro. Run kicad-cli sch erc analog.kicad_sch -o erc.txt and kicad-cli pcb drc analog.kicad_pcb --schematic-parity -o drc.txt. The schematic is a pin map generated from the same manifest as the PCB. Library checks cannot detect shared design mistakes. Reference designators are in the CAD files, channel names on silk. Use FreeCAD 26.3 bundled python.exe to run case_model.py. Inspect GridScope.FCStd or GridScope.step. The tray is for the analog PCB only. The rail interface is an untested slide fit.
-* Build firmware with **pio run -d firmware**. bench.hex is a build artifact for review. No flashing was performed. From a Visual Studio x64 developer prompt in firmware, run **cl /EHsc /O2 test.cpp** then **test.exe** and **python receiver.py**. Use a local isolated test network only for live mode. The code sends unencrypted fixed-profile UDP configuration and data, with no command channel, authentication, leap-second handling or independent PDC certification. A custom loopback decoder establishes internal consistency only.
+* In hardware, run board.py with KiCad 10 bundled python.exe, then schematic.py with Python 3.10. Open analog.kicad_pro. Run kicad-cli sch erc analog.kicad_sch -o erc.txt and kicad-cli pcb drc analog.kicad_pcb --schematic-parity -o drc.txt. The schematic is a pin map generated from the same manifest as the PCB. Library checks cannot detect shared design mistakes. Reference designators are in the CAD files, channel names on silk. Use FreeCAD 26.3 bundled python.exe to run case_model.py. Inspect GridScope.FCStd or GridScope.step. The tray is for the analog PCB only. The rail interface is an untested slide fit.
+* Build firmware with **pio run -d ../firmware**. bench.hex is a build artifact for review. No flashing was performed. From a Visual Studio x64 developer prompt in firmware, run **cl /EHsc /O2 test.cpp** then **test.exe** and **python receiver.py**. Use a local isolated test network only for live mode. The code sends unencrypted fixed-profile UDP configuration and data, with no command channel, authentication, leap-second handling or independent PDC certification. A custom loopback decoder establishes internal consistency only.
 
 ## Prototype interface
 

@@ -8,6 +8,8 @@ __pycache__/
 *.FCStd1
 /Engineering-log.md
 /study.aux
+/study/study.aux
+/powerworld/fleet/run.aux
 /powerworld/run.aux
 /powerworld/layout.csv
 /powerworld/*/layout.axd

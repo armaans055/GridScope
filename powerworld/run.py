@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 root=Path(__file__).resolve().parent
 os.chdir(root)
-tail=Path('../source.raw').read_text().split('0 / END OF TRANSFORMER DATA')[1]
+tail=Path('../study/source.raw').read_text().split('0 / END OF TRANSFORMER DATA')[1]
 cases={'peak':(3.6,1.2,1.8,0),'limited':(3.6,1.2,.9,0),'base':(3.6,1.2,0,0),'night':(1.9,.64,.9,0),'north_out':(3.6,1.2,1.8,1),'south_out':(3.6,1.2,1.8,2)}
 names=['GRID','NORTH','SOUTH','SUB115','BUS416','CAMPUS','DEPOT']
 lines=[(1,2,.04,.30,5),(2,4,.04,.30,5),(1,3,.05,.35,5),(3,4,.05,.35,5),(5,6,.14,.21,5),(5,7,.22,.31,2)]
