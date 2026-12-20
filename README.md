@@ -6,6 +6,14 @@ In the IEEE 123-node simulation, moving 3.6 MWh of charging from the evening pea
 
 [Reproduce the study](REPRODUCE.md) · [Engineering log](Engineering-log.md) · [Regression checks](checks.txt) · [Simulation data](summary.csv)
 
+## PowerWorld Simulator 24 · AC load flow
+
+![PowerWorld one-line showing two 115 kV paths, a 5 MVA transformer and separate campus and EV feeders](powerworld/peak/one-line.jpg)
+
+**The transformer overloads before the voltage alarm trips.** The seven-bus model reached **114.1%** transformer loading with evening charging, while the minimum voltage stayed at **0.9804 pu**. With lower overnight campus demand and 900 kW of charging, loading fell to **58.3%**. Opening either supply path at peak also overloaded the remaining 5 MVA path.
+
+**[Five solved cases and circuit diagrams](powerworld/README.md)** · [PowerWorld case](powerworld/peak/grid.pwb) · [Editable one-line](powerworld/peak/grid.pwd) · [Branch flows](powerworld/peak/branches.aux) · [Load-flow results](powerworld/results.csv)
+
 | Analog acquisition board · KiCad 10 | Feeder demand · OpenDSS |
 |:--:|:--:|
 | ![Oblique KiCad render of six identical analog channels](figures/assembly.png) | ![One-minute comparison of evening and overnight source demand](figures/charging.png) |
@@ -38,7 +46,7 @@ Each bus takes 300 kWh at the meter. The model places the depot at bus 67 with 6
 [Site results](hosting.csv) · [OpenDSS model and controls](grid.py) · [Feeder provenance](feeder/provenance.csv)
 </details>
 
-## PowerWorld · Can either supply path carry the depot alone?
+## Two-bus transmission sensitivity · PV, QV and N−1
 
 **Neither path can carry the full modeled peak alone.** In a separate 115 kV equivalent, both paths are rated 5 MVA. At 5.4 MW and 1.2 Mvar, losing either path puts the survivor above 111% loading even though depot voltage stays above 1.00 pu. An operator watching voltage alone would miss the overload.
 
@@ -95,3 +103,4 @@ py -3.10 -m venv .venv
 ~~~
 
 The checks validate saved study results and exercise the UDP fixture. [Full rebuild instructions](REPRODUCE.md) cover the simulators, CAD generators, firmware build and experimental assumptions.
+
